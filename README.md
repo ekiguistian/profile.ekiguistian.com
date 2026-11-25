@@ -32,3 +32,11 @@ File `tailwind.min.css` sudah tersedia di repository, sehingga server produksi h
 ## Deploy melalui aaPanel
 
 Situs ini berupa file statis dan dilayani melalui aaPanel. Pull isi repository ke document root domain `profile.ekiguistian.com`, dengan `index.html` berada di root. Server produksi tidak memerlukan Node.js atau runtime PHP. Atur DNS domain dan sertifikat HTTPS dari aaPanel sesuai konfigurasi server.
+
+## Dukungan anda berarti bagi saya untuk mengembangkan dan menemukan lebih banyak inspirasi.
+
+[Traktir Eki Segelas Kopi](https://app.midtrans.com/payment-links/b45ec2c9-80f7-4dd8-b2e9-e18d430d192e-7l5NTR4t)
+
+<a href="https://app.midtrans.com/payment-links/b45ec2c9-80f7-4dd8-b2e9-e18d430d192e-7l5NTR4t">
+  <img src="./G025119549_Payment_Link_b45ec2c9-80f7-4dd8-b2e9-e18d430d192e-7l5NTR4t.png" alt="QR Traktir Eki Segelas Kopi" width="320" />
+</a>
