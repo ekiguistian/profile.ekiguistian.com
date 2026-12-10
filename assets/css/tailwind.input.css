@@ -1,2 +1,81 @@
 @import "tailwindcss" source(none);
 @source "../../index.html";
+@source "../js/main.js";
+
+/* Token desain: navy "ink", kuning jaket patch cord single-mode,
+   dan 12 warna kode serat optik TIA-598 untuk penanda timeline. */
+@theme {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f5f7f9;
+  --color-mist: #dde4ea;
+  --color-ink: #13233a;
+  --color-ink-soft: #4a5b70;
+  --color-jacket: #f5c518;
+  --color-jacket-deep: #d9a900;
+
+  --color-fiber-blue: #1f6fd1;
+  --color-fiber-orange: #f08a24;
+  --color-fiber-green: #2e9e5b;
+  --color-fiber-brown: #8a5a3b;
+  --color-fiber-slate: #7d8a96;
+  --color-fiber-white: #ffffff;
+  --color-fiber-red: #d64545;
+  --color-fiber-black: #1b1b1f;
+  --color-fiber-yellow: #f5c518;
+  --color-fiber-violet: #7b4fc9;
+  --color-fiber-rose: #e889a8;
+  --color-fiber-aqua: #2bb3b1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-jacket);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-fiber-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Satu momen gerak: serat pada ilustrasi hero tergambar saat halaman dibuka. */
+@layer components {
+  .strand {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    animation: strand-draw 1.4s cubic-bezier(.6, .1, .2, 1) forwards;
+    animation-delay: calc(var(--i) * 70ms + 300ms);
+  }
+
+  .port {
+    opacity: 0;
+    animation: port-on .3s ease-out forwards;
+    animation-delay: calc(var(--i) * 70ms + 1300ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .strand, .port { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  }
+}
+
+@keyframes strand-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes port-on {
+  to { opacity: 1; }
+}

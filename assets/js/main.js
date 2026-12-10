@@ -1,27 +1,25 @@
-const menuButton = document.querySelector(".menu-toggle");
+const menuButton = document.querySelector("[data-menu-toggle]");
 const primaryNav = document.querySelector("#primary-nav");
 
 if (menuButton && primaryNav) {
+  const setOpen = (open) => {
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Tutup navigasi" : "Buka navigasi");
+    if (open) primaryNav.dataset.open = "true";
+    else delete primaryNav.dataset.open;
+  };
+
   menuButton.addEventListener("click", () => {
-    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-    menuButton.setAttribute("aria-label", isOpen ? "Buka navigasi" : "Tutup navigasi");
-    primaryNav.dataset.open = String(!isOpen);
+    setOpen(menuButton.getAttribute("aria-expanded") !== "true");
   });
 
   primaryNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Buka navigasi");
-      delete primaryNav.dataset.open;
-    });
+    link.addEventListener("click", () => setOpen(false));
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Buka navigasi");
-      delete primaryNav.dataset.open;
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
       menuButton.focus();
     }
   });

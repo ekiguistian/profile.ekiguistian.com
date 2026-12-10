@@ -5,11 +5,18 @@ Situs portofolio statis Eki Guistian. Halaman disajikan dari file HTML, CSS, dan
 ## Struktur
 
 - `index.html` — seluruh bagian halaman dan metadata SEO
-- `assets/css/tailwind.input.css` — input Tailwind CSS 4.3.5
-- `assets/css/tailwind.min.css` — utility Tailwind terkompilasi
-- `assets/css/styles.css` — desain responsif, warna, tipografi, dan komponen
+- `assets/css/tailwind.input.css` — input Tailwind CSS 4.3.5 beserta token desain (`@theme`) dan animasi hero
+- `assets/css/tailwind.min.css` — CSS Tailwind terkompilasi yang dipakai halaman
 - `assets/js/main.js` — navigasi seluler dan tahun footer
 - `assets/img/favicon.svg` — ikon situs
+
+## Desain
+
+Seluruh tata letak ditulis dengan utility class Tailwind langsung di `index.html`; tidak ada lagi file CSS kustom terpisah. Identitas visualnya diambil dari pekerjaan FTTH:
+
+- **Warna** — navy `ink` (#13233a), kuning jaket patch cord `jacket` (#f5c518), dan 12 warna kode serat optik TIA-598 (`fiber-blue`, `fiber-orange`, …) sebagai penanda kategori dan titik linimasa.
+- **Huruf** — Archivo dari Google Fonts; judul memakai lebar *expanded* (`[font-stretch:125%]`).
+- **Gerak** — satu animasi saat halaman dibuka: serat di ilustrasi hero tergambar menuju patch panel. Animasi dimatikan bila pengguna memilih *reduced motion*.
 
 ## Data profil
 
