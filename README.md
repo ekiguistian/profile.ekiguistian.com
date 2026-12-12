@@ -35,7 +35,7 @@ Situs ini berupa file statis dan dilayani melalui aaPanel. Pull isi repository k
 
 ## Dukungan anda berarti bagi saya untuk mengembangkan dan menemukan lebih banyak inspirasi.
 
-[Dukung Eki melalui Saweria](https://saweria.co/ekiguistian)
+[Traktir Saya Kopi](https://saweria.co/ekiguistian)
 
 <a href="https://saweria.co/ekiguistian">
   <img src="./ekiguistian.png" alt="QR Saweria Eki Guistian" width="320" />
